@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intercom Assistant Wiring</title>
+<style>
+/* VOICE: workshop reference sheet. IDEA: the schematic pinned above the bench. PICTURE: the wiring diagram itself.
+   COLOUR: the diagram's warm paper ground. TYPE: system sans + mono pins. LAYOUT: diagram full width, pin table below. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5ef,#1b1d20);--ink:light-dark(#1f2328,#e8e6e1);--rule:light-dark(#d8d3c4,#3a3d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1560px;margin:auto}
+.fig{overflow-x:auto;border-radius:12px;border:1px solid var(--rule)}
+.fig img{display:block;width:100%;min-width:900px;height:auto}
+h2{font-size:22px;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td:first-child,td:nth-child(2){font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.scroll{overflow-x:auto}
+p.small{font-size:13px;opacity:.75}
+</style></head><body>
+<div class="band">
+<div class="fig"><img src="wiring.svg" alt="Wiring diagram: intercom switches, ESP32-S3, INMP441 mic, MAX98357A amp and 6 ohm speaker"></div>
+</div>
+<div class="band">
+<h2>Pin map</h2>
+<div class="scroll"><table>
+<thead><tr><th>ESP32-S3</th><th>Classic ESP32</th><th>Goes to</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>GPIO4</td><td>GPIO25</td><td>T-COM (was D9)</td><td>Output, held LOW</td></tr>
+<tr><td>GPIO5</td><td>GPIO26</td><td>T-NC (was D3)</td><td>LOW when TALK is released</td></tr>
+<tr><td>GPIO6</td><td>GPIO27</td><td>T-NO (was D4)</td><td>LOW when TALK is held</td></tr>
+<tr><td>GPIO7</td><td>GPIO14</td><td>OFF (was D11)</td><td>LOW when OFF is latched</td></tr>
+<tr><td>GPIO15</td><td>GPIO33</td><td>P-DRV (was D2)</td><td>Output, held LOW</td></tr>
+<tr><td>GPIO16</td><td>GPIO13</td><td>P-SNS (was D6)</td><td>LOW when PRIV is latched</td></tr>
+<tr><td>GPIO12</td><td>GPIO18</td><td>Mic SCK</td><td>I2S bit clock</td></tr>
+<tr><td>GPIO11</td><td>GPIO19</td><td>Mic WS</td><td>I2S word select</td></tr>
+<tr><td>GPIO10</td><td>GPIO34</td><td>Mic SD</td><td>I2S data in</td></tr>
+<tr><td>3V3 / GND</td><td>3V3 / GND</td><td>Mic VDD / GND, L/R</td><td>Tie L/R to GND</td></tr>
+<tr><td>GPIO13</td><td>GPIO21</td><td>Amp BCLK</td><td></td></tr>
+<tr><td>GPIO14</td><td>GPIO22</td><td>Amp LRC</td><td></td></tr>
+<tr><td>GPIO21</td><td>GPIO23</td><td>Amp DIN</td><td></td></tr>
+<tr><td>GPIO18</td><td>GPIO32</td><td>Amp SD</td><td>HIGH = on, LOW = shutdown</td></tr>
+<tr><td>5V / GND</td><td>5V / GND</td><td>Amp VIN / GND</td><td>GAIN left unconnected (9 dB)</td></tr>
+</tbody></table></div>
+<p class="small">Parts: Qoroos INMP441 mic (3.3 V only) and GODIYMODULES MAX98357A amp (VIN may be printed as VDD). Check the GPIO numbers against your ESP32 board's silkscreen.</p>
+</div>
+</body></html>

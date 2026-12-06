@@ -1,0 +1,6 @@
+firmware/intercom_assistant/secrets.h
+server/.env
+server/.venv/
+server/voices/
+__pycache__/
+*.wav

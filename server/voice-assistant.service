@@ -1,0 +1,16 @@
+# sudo cp voice-assistant.service /etc/systemd/system/
+# (edit User and paths if yours differ)
+# sudo systemctl enable --now voice-assistant
+[Unit]
+Description=Intercom voice assistant server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/voice_assistant/server
+ExecStart=/home/pi/voice_assistant/server/.venv/bin/uvicorn server:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

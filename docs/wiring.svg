@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1010" width="1500" height="1010" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f7f5ef; }
+      .title { font-size: 28px; font-weight: 700; fill: #1f2328; }
+      .sub { font-size: 14px; fill: #5b6168; }
+      .board { stroke: #1f2328; stroke-width: 2; }
+      .bname { font-size: 20px; font-weight: 700; fill: #fff; }
+      .bsub { font-size: 11.5px; fill: #d9e2ec; }
+      .pinlbl { font-size: 13px; font-weight: 600; fill: #fff; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      .pinlbl-dk { font-size: 13px; font-weight: 600; fill: #1f2328; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      .pin { fill: #e8c547; stroke: #7a6420; stroke-width: 1.2; }
+      .w { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .pill { fill: #fff; stroke-width: 1.5; }
+      .pilltxt { font-size: 10.5px; font-weight: 700; text-anchor: middle; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      .tagtxt { font-size: 11px; font-weight: 800; fill: #fff; text-anchor: middle; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      .sym { fill: none; stroke: #2b2f33; stroke-width: 2.5; stroke-linecap: round; }
+      .lbl { font-size: 12px; fill: #2b2f33; }
+      .lblb { font-size: 14px; font-weight: 700; fill: #1f2328; }
+      .muted { font-size: 11.5px; fill: #6b7178; }
+      .note-h { font-size: 13.5px; font-weight: 700; fill: #1f2328; }
+      .note { font-size: 12.5px; fill: #3a4046; }
+      .warn { font-size: 12px; font-weight: 600; fill: #b42318; }
+    </style>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#20406a"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2f5a92" stroke-width="3"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1500" height="1010"/>
+
+  <!-- ================= TITLE ================= -->
+  <text class="title" x="40" y="52">Intercom Voice Assistant: Wiring</text>
+  <text class="sub" x="40" y="80">Hold TALK → ESP32 streams mic audio over WiFi → Raspberry Pi (faster-whisper → OpenRouter LLM → Piper TTS) → the reply plays on the intercom speaker</text>
+
+  <!-- ================= WIRES: harness → ESP32 ================= -->
+  <path class="w" stroke="#7a5230" d="M380 250 H574"/>
+  <path class="w" stroke="#f0a202" d="M380 300 H574"/>
+  <path class="w" stroke="#e4572e" d="M380 350 H574"/>
+  <path class="w" stroke="#8e44ad" d="M380 400 H574"/>
+  <path class="w" stroke="#5d6d7e" d="M380 500 H574"/>
+  <path class="w" stroke="#17a2b8" d="M380 550 H574"/>
+
+  <!-- wire tags -->
+  <g>
+    <rect x="410" y="240" width="74" height="20" rx="4" fill="#7a5230"/><text class="tagtxt" x="447" y="254">T-COM</text>
+    <rect x="410" y="290" width="74" height="20" rx="4" fill="#f0a202"/><text class="tagtxt" x="447" y="304">T-NC</text>
+    <rect x="410" y="340" width="74" height="20" rx="4" fill="#e4572e"/><text class="tagtxt" x="447" y="354">T-NO</text>
+    <rect x="410" y="390" width="74" height="20" rx="4" fill="#8e44ad"/><text class="tagtxt" x="447" y="404">OFF</text>
+    <rect x="410" y="490" width="74" height="20" rx="4" fill="#5d6d7e"/><text class="tagtxt" x="447" y="504">P-DRV</text>
+    <rect x="410" y="540" width="74" height="20" rx="4" fill="#17a2b8"/><text class="tagtxt" x="447" y="554">P-SNS</text>
+  </g>
+  <g class="muted" text-anchor="middle">
+    <text x="530" y="243">was D9</text>
+    <text x="530" y="293">was D3</text>
+    <text x="530" y="343">was D4</text>
+    <text x="530" y="393">was D11</text>
+    <text x="530" y="493">was D2</text>
+    <text x="530" y="543">was D6</text>
+  </g>
+
+  <!-- ================= WIRES: ESP32 → mic ================= -->
+  <path class="w" stroke="#d62828" d="M826 190 H1054"/>
+  <path class="w" stroke="#222" d="M826 230 H1054"/>
+  <path class="w" stroke="#222" d="M1054 265 H1035 V230"/>
+  <circle cx="1035" cy="230" r="5.5" fill="#222"/>
+  <path class="w" stroke="#2a9d8f" d="M826 300 H1054"/>
+  <path class="w" stroke="#43aa8b" d="M826 340 H1054"/>
+  <path class="w" stroke="#7fb24a" d="M826 380 H1054"/>
+
+  <!-- ================= WIRES: ESP32 → amp ================= -->
+  <path class="w" stroke="#ff7b54" d="M826 470 H1054"/>
+  <path class="w" stroke="#222" d="M826 510 H1054"/>
+  <path class="w" stroke="#6a4c93" d="M826 550 H1054"/>
+  <path class="w" stroke="#1d4ed8" d="M826 630 H1054"/>
+  <path class="w" stroke="#3b82f6" d="M826 670 H1054"/>
+  <path class="w" stroke="#7fb2f5" d="M826 710 H1054"/>
+
+  <!-- mid-wire signal pills -->
+  <g>
+    <rect class="pill" stroke="#d62828" x="908" y="182" width="64" height="16" rx="8"/><text class="pilltxt" fill="#d62828" x="940" y="194">3.3 V</text>
+    <rect class="pill" stroke="#222" x="908" y="222" width="64" height="16" rx="8"/><text class="pilltxt" fill="#222" x="940" y="234">GND</text>
+    <rect class="pill" stroke="#2a9d8f" x="908" y="292" width="64" height="16" rx="8"/><text class="pilltxt" fill="#2a9d8f" x="940" y="304">WS</text>
+    <rect class="pill" stroke="#43aa8b" x="908" y="332" width="64" height="16" rx="8"/><text class="pilltxt" fill="#2f8a6c" x="940" y="344">SCK</text>
+    <rect class="pill" stroke="#7fb24a" x="908" y="372" width="64" height="16" rx="8"/><text class="pilltxt" fill="#5b8a2c" x="940" y="384">DATA</text>
+    <rect class="pill" stroke="#ff7b54" x="908" y="462" width="64" height="16" rx="8"/><text class="pilltxt" fill="#e0552a" x="940" y="474">5 V</text>
+    <rect class="pill" stroke="#222" x="908" y="502" width="64" height="16" rx="8"/><text class="pilltxt" fill="#222" x="940" y="514">GND</text>
+    <rect class="pill" stroke="#6a4c93" x="908" y="542" width="64" height="16" rx="8"/><text class="pilltxt" fill="#6a4c93" x="940" y="554">AMP EN</text>
+    <rect class="pill" stroke="#1d4ed8" x="908" y="622" width="64" height="16" rx="8"/><text class="pilltxt" fill="#1d4ed8" x="940" y="634">DIN</text>
+    <rect class="pill" stroke="#3b82f6" x="908" y="662" width="64" height="16" rx="8"/><text class="pilltxt" fill="#2563eb" x="940" y="674">BCLK</text>
+    <rect class="pill" stroke="#7fb2f5" x="908" y="702" width="64" height="16" rx="8"/><text class="pilltxt" fill="#3b82f6" x="940" y="714">LRC</text>
+  </g>
+  <text class="muted" x="940" y="594" text-anchor="middle">GAIN not connected (9 dB)</text>
+
+  <!-- ================= INTERCOM HARNESS ================= -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="200" width="320" height="400" rx="14" fill="#fffdf8" stroke="#8a7a5c" stroke-width="2"/>
+  </g>
+  <rect x="60" y="200" width="320" height="34" rx="14" fill="#8a7a5c"/>
+  <rect x="60" y="220" width="320" height="14" fill="#8a7a5c"/>
+  <text x="220" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" letter-spacing="1">INTERCOM SWITCHES</text>
+
+  <!-- TALK: momentary SPDT -->
+  <path class="sym" d="M376 250 H170 V325 H196"/>
+  <circle cx="201" cy="325" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <line class="sym" x1="205" y1="323" x2="265" y2="303"/>
+  <circle cx="270" cy="300" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <circle cx="270" cy="350" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <path class="sym" d="M275 300 H376"/>
+  <path class="sym" d="M275 350 H376"/>
+  <path d="M248 312 Q262 326 258 340" fill="none" stroke="#e4572e" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+  <text class="lbl" x="270" y="290" text-anchor="middle">NC</text>
+  <text class="lbl" x="270" y="372" text-anchor="middle">NO</text>
+  <text class="lbl" x="185" y="243" text-anchor="middle">COM</text>
+  <text class="lblb" x="80" y="300">TALK</text>
+  <text class="muted" x="80" y="316">momentary</text>
+
+  <!-- OFF: latching, returns to T-COM -->
+  <path class="sym" d="M376 400 H305"/>
+  <circle cx="300" cy="400" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <circle cx="250" cy="400" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <line class="sym" x1="254" y1="397" x2="294" y2="381"/>
+  <path class="sym" d="M245 400 H170 V325" stroke-dasharray="7 6"/>
+  <circle cx="170" cy="325" r="5" fill="#2b2f33"/>
+  <text class="lblb" x="80" y="430">OFF</text>
+  <text class="muted" x="80" y="446">latching · closes to T-COM</text>
+
+  <!-- PRIV: latching, between P-DRV and P-SNS -->
+  <path class="sym" d="M376 500 H260 V507"/>
+  <circle cx="260" cy="512" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <circle cx="260" cy="540" r="5" fill="#fff" stroke="#2b2f33" stroke-width="2.5"/>
+  <line class="sym" x1="263" y1="536" x2="280" y2="515"/>
+  <path class="sym" d="M260 545 V550 H376"/>
+  <text class="lblb" x="80" y="530">PRIV</text>
+  <text class="muted" x="80" y="546">latching</text>
+
+  <circle cx="380" cy="250" r="6" fill="#c9b98f" stroke="#5c4e33" stroke-width="1.5"/>
+  <circle cx="380" cy="300" r="6" fill="#c9b98f" stroke="#5c4e33" stroke-width="1.5"/>
+  <circle cx="380" cy="350" r="6" fill="#c9b98f" stroke="#5c4e33" stroke-width="1.5"/>
+  <circle cx="380" cy="400" r="6" fill="#c9b98f" stroke="#5c4e33" stroke-width="1.5"/>
+  <circle cx="380" cy="500" r="6" fill="#c9b98f" stroke="#5c4e33" stroke-width="1.5"/>
+  <circle cx="380" cy="550" r="6" fill="#c9b98f" stroke="#5c4e33" stroke-width="1.5"/>
+
+  <text class="muted" x="80" y="580">TALK and OFF share T-COM · PRIV has its own pair</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e4572e"/>
+    </marker>
+  </defs>
+
+  <g transform="translate(60 625)">
+    <text class="note" x="0" y="0">Tag the 6 wires before you pull them off the UNO.</text>
+    <text class="note" x="0" y="18">Drive lines are held LOW; sense lines use internal pull-ups.</text>
+    <text class="note" x="0" y="36">TALK is break-before-make. While the blade is between</text>
+    <text class="note" x="0" y="54">contacts, the firmware keeps the last state (that's the debounce).</text>
+  </g>
+
+  <!-- ================= ESP32 BOARD ================= -->
+  <g filter="url(#shadow)">
+    <rect class="board" x="580" y="110" width="240" height="670" rx="12" fill="#1f4b7a"/>
+  </g>
+  <rect x="610" y="118" width="180" height="22" rx="3" fill="url(#hatch)"/>
+  <text class="bname" x="700" y="166" text-anchor="middle">ESP32-S3</text>
+  <text class="bsub" x="700" y="182" text-anchor="middle">Thing Plus S3 · FireBeetle 2 S3</text>
+  <rect x="662" y="395" width="76" height="70" rx="6" fill="#2b2f33" stroke="#9aa5b1" stroke-width="1.5"/>
+  <text x="700" y="427" text-anchor="middle" font-size="11" font-weight="700" fill="#c9d1d9">ESP32</text>
+  <text x="700" y="442" text-anchor="middle" font-size="11" font-weight="700" fill="#c9d1d9">-S3</text>
+  <text x="700" y="482" text-anchor="middle" font-size="10" fill="#9fb3c8">WiFi → Pi :8000</text>
+
+  <!-- USB -->
+  <rect x="670" y="772" width="60" height="22" rx="4" fill="#c0c6cc" stroke="#5f6b76" stroke-width="1.5"/>
+  <rect x="684" y="779" width="32" height="8" rx="3" fill="#5f6b76"/>
+  <text class="lbl" x="700" y="815" text-anchor="middle" font-weight="600">USB-C · 5 V, 1 A+ supply</text>
+
+  <!-- left pins -->
+  <g>
+    <rect class="pin" x="574" y="244" width="12" height="12" rx="2"/>
+    <rect class="pin" x="574" y="294" width="12" height="12" rx="2"/>
+    <rect class="pin" x="574" y="344" width="12" height="12" rx="2"/>
+    <rect class="pin" x="574" y="394" width="12" height="12" rx="2"/>
+    <rect class="pin" x="574" y="494" width="12" height="12" rx="2"/>
+    <rect class="pin" x="574" y="544" width="12" height="12" rx="2"/>
+  </g>
+  <g class="pinlbl">
+    <text x="594" y="255">GPIO4</text>
+    <text x="594" y="305">GPIO5</text>
+    <text x="594" y="355">GPIO6</text>
+    <text x="594" y="405">GPIO7</text>
+    <text x="594" y="505">GPIO15</text>
+    <text x="594" y="555">GPIO16</text>
+  </g>
+  <g font-size="10" fill="#9fb3c8">
+    <text x="594" y="268">out LOW</text>
+    <text x="594" y="318">in pull-up</text>
+    <text x="594" y="368">in pull-up</text>
+    <text x="594" y="418">in pull-up</text>
+    <text x="594" y="518">out LOW</text>
+    <text x="594" y="568">in pull-up</text>
+    <text x="806" y="488" text-anchor="end">VBUS</text>
+  </g>
+
+  <!-- right pins -->
+  <g>
+    <rect class="pin" x="814" y="184" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="224" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="294" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="334" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="374" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="464" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="504" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="544" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="624" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="664" width="12" height="12" rx="2"/>
+    <rect class="pin" x="814" y="704" width="12" height="12" rx="2"/>
+  </g>
+  <g class="pinlbl" text-anchor="end">
+    <text x="806" y="195">3V3</text>
+    <text x="806" y="235">GND</text>
+    <text x="806" y="305">GPIO11</text>
+    <text x="806" y="345">GPIO12</text>
+    <text x="806" y="385">GPIO10</text>
+    <text x="806" y="475">5V</text>
+    <text x="806" y="515">GND</text>
+    <text x="806" y="555">GPIO18</text>
+    <text x="806" y="635">GPIO21</text>
+    <text x="806" y="675">GPIO13</text>
+    <text x="806" y="715">GPIO14</text>
+  </g>
+
+  <!-- ================= INMP441 MIC ================= -->
+  <g filter="url(#shadow)">
+    <rect class="board" x="1060" y="160" width="200" height="245" rx="10" fill="#2f6f4f"/>
+  </g>
+  <g>
+    <rect class="pin" x="1054" y="184" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="224" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="259" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="294" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="334" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="374" width="12" height="12" rx="2"/>
+  </g>
+  <g class="pinlbl">
+    <text x="1074" y="195">VDD</text>
+    <text x="1074" y="235">GND</text>
+    <text x="1074" y="270">L/R</text>
+    <text x="1074" y="305">WS</text>
+    <text x="1074" y="345">SCK</text>
+    <text x="1074" y="385">SD</text>
+  </g>
+  <text class="bname" x="1195" y="250" text-anchor="middle">INMP441</text>
+  <text class="bsub" x="1195" y="268" text-anchor="middle">I2S MEMS mic</text>
+  <circle cx="1195" cy="320" r="22" fill="#c0c6cc" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="1195" cy="320" r="7" fill="#2b2f33"/>
+  <text class="muted" x="1160" y="430" text-anchor="middle">L/R → GND = left channel</text>
+
+  <!-- ================= MAX98357A AMP ================= -->
+  <g filter="url(#shadow)">
+    <rect class="board" x="1060" y="445" width="200" height="295" rx="10" fill="#3a3a6e"/>
+  </g>
+  <g>
+    <rect class="pin" x="1054" y="464" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="504" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="544" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="584" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="624" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="664" width="12" height="12" rx="2"/>
+    <rect class="pin" x="1054" y="704" width="12" height="12" rx="2"/>
+  </g>
+  <path d="M1046 582 l16 16 M1062 582 l-16 16" stroke="#b42318" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="pinlbl">
+    <text x="1074" y="475">VIN</text>
+    <text x="1074" y="515">GND</text>
+    <text x="1074" y="555">SD</text>
+    <text x="1074" y="595">GAIN</text>
+    <text x="1074" y="635">DIN</text>
+    <text x="1074" y="675">BCLK</text>
+    <text x="1074" y="715">LRC</text>
+  </g>
+  <text class="bname" x="1180" y="485" text-anchor="middle">MAX98357A</text>
+  <text class="bsub" x="1180" y="502" text-anchor="middle">I2S class-D amp · 3 W</text>
+
+  <!-- screw terminal -->
+  <rect x="1236" y="580" width="34" height="90" rx="3" fill="#2e9e5b" stroke="#1d6b3c" stroke-width="1.5"/>
+  <circle cx="1253" cy="600" r="7" fill="#d0d5da" stroke="#555" stroke-width="1.2"/>
+  <line x1="1248" y1="600" x2="1258" y2="600" stroke="#555" stroke-width="1.5"/>
+  <circle cx="1253" cy="650" r="7" fill="#d0d5da" stroke="#555" stroke-width="1.2"/>
+  <line x1="1248" y1="650" x2="1258" y2="650" stroke="#555" stroke-width="1.5"/>
+  <text class="pinlbl" x="1220" y="605" text-anchor="end">+</text>
+  <text class="pinlbl" x="1220" y="655" text-anchor="end">−</text>
+
+  <!-- ================= SPEAKER ================= -->
+  <path class="w" stroke="#d62828" d="M1260 600 H1310 V612 H1352"/>
+  <path class="w" stroke="#222" d="M1260 650 H1310 V638 H1352"/>
+  <g filter="url(#shadow)">
+    <rect x="1352" y="600" width="24" height="50" fill="#4a4f55" stroke="#1f2328" stroke-width="2"/>
+    <path d="M1376 600 L1420 568 L1420 682 L1376 650 Z" fill="#6b7178" stroke="#1f2328" stroke-width="2"/>
+  </g>
+  <path d="M1436 600 q14 25 0 50 M1450 588 q22 37 0 74" fill="none" stroke="#9aa5b1" stroke-width="2.5" stroke-linecap="round"/>
+  <text class="lblb" x="1395" y="712" text-anchor="middle">Intercom speaker</text>
+  <text class="muted" x="1395" y="729" text-anchor="middle">6 Ω (amp is happy at 4–8 Ω)</text>
+  <text class="warn" x="1395" y="752" text-anchor="middle">Neither lead goes to GND</text>
+  <text class="muted" x="1395" y="768" text-anchor="middle">(bridged output)</text>
+
+  <!-- ================= NOTES ================= -->
+  <line x1="40" y1="845" x2="1460" y2="845" stroke="#d8d3c4" stroke-width="1.5"/>
+
+  <g transform="translate(40 875)">
+    <text class="note-h">Power</text>
+    <text class="note" y="22">USB-C into the ESP32 board powers everything.</text>
+    <text class="note" y="40">Amp VIN comes from 5V/VBUS (louder, keeps the 3V3 rail clean).</text>
+    <text class="note" y="58">Mic comes from 3V3. All grounds are common.</text>
+    <text class="note" y="76">No USB pin on your board? 3V3 on VIN works, just quieter.</text>
+  </g>
+
+  <g transform="translate(530 875)">
+    <text class="note-h">Audio tips</text>
+    <text class="note" y="22">Keep the I2S wires short (under ~15 cm) and away from the speaker leads.</text>
+    <text class="note" y="40">Point the mic hole at the old grille and mount it away from the speaker.</text>
+    <text class="note" y="58">AMP EN (SD) is held LOW between replies so the amp doesn't hiss.</text>
+    <text class="note" y="76">Too quiet? Lower MIC_GAIN_SHIFT or raise VOLUME_PCT in config.h.</text>
+  </g>
+
+  <g transform="translate(1040 875)">
+    <text class="note-h">Check before soldering</text>
+    <text class="note" y="22">GPIO numbers are for the ESP32-S3. Match them to</text>
+    <text class="note" y="40">your board's silkscreen. A classic-ESP32 map is in config.h.</text>
+    <text class="note" y="58">Parts confirmed: INMP441 mic (3.3 V only!), MAX98357A amp.</text>
+    <text class="note" y="76">Some amp boards print VIN as "VDD": same pin, goes to 5V.</text>
+  </g>
+</svg>
