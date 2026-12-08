@@ -4,3 +4,4 @@ server/.venv/
 server/voices/
 __pycache__/
 *.wav
+*.pdf

@@ -36,6 +36,9 @@ pip install -r requirements.txt
 
 # Piper voice (~60 MB). Browse others at https://rhasspy.github.io/piper-samples/
 mkdir -p voices && cd voices
+
+NOTE: you may just need to go to Huggingface yourself to get these files, then scp them over.
+
 wget https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx
 wget https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json
 cd ..
