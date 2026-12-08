@@ -9,7 +9,7 @@ Wants=network-online.target
 [Service]
 User=pi
 WorkingDirectory=/home/pi/voice_assistant/server
-ExecStart=/home/pi/voice_assistant/server/.venv/bin/uvicorn server:app --host 0.0.0.0 --port 8000
+ExecStart=/home/pi/voice_assistant/server/.venv/bin/uvicorn server:app --host 0.0.0.0 --port 8080
 Restart=on-failure
 
 [Install]

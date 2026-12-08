@@ -58,4 +58,4 @@
 #define VOLUME_PCT          70     // speaker volume, 0-100
 #define REPLY_TIMEOUT_MS    60000  // how long to wait for the Pi to answer
 
-#define SERVER_PORT         8000
+#define SERVER_PORT         8080

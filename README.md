@@ -41,10 +41,10 @@ wget https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/me
 cd ..
 
 cp .env.example .env   # add your OpenRouter key, pick a model
-uvicorn server:app --host 0.0.0.0 --port 8000
+uvicorn server:app --host 0.0.0.0 --port 8080
 ```
 
-The first start downloads the Whisper model. Check `http://<pi-ip>:8000/health`.
+The first start downloads the Whisper model. Check `http://<pi-ip>:8080/health`.
 
 Test the server without the ESP32, from a laptop:
 ```bash

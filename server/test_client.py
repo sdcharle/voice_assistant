@@ -15,7 +15,7 @@ import httpx
 ap = argparse.ArgumentParser()
 ap.add_argument("wav")
 ap.add_argument("--host", default="localhost")
-ap.add_argument("--port", type=int, default=8000)
+ap.add_argument("--port", type=int, default=8080)
 ap.add_argument("--out", default="reply.wav")
 ap.add_argument("--private", action="store_true")
 args = ap.parse_args()
